@@ -25,6 +25,21 @@ Jekyll site. The following is a list of targets:
 To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
 latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
 
+## How I write and publish
+
+- `main`: what is on the website. Pushing it publishes.
+- `draft/<slug>`: an article in progress. Pushing it only backs it up.
+- Post: `_posts/YYYY-MM-DD-slug.md`
+- Images: `assets/images/YYYY-MM-DD-slug/`
+- Notes, drafts and prompts: `_notes/<slug>/` (visible on GitHub, not on the website)
+- Preview command: see [AGENTS.md](AGENTS.md#preview-and-validation)
+
+To publish, when ready:
+
+    git switch main
+    git merge draft/<slug>
+    git push origin main
+
 ## Usage
 
 Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
