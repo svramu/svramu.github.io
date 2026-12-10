@@ -286,3 +286,39 @@ When you're ready, say "publish". I'll commit the post, its two images and `_not
 ## Ramu
 
 yes add the transcript. btw i dont want to publish it now, but want to commit, if poossible push to github too but not push yet
+
+## Claude
+
+I'll build the transcript from this session's log, keeping only our messages and my replies, then commit on a separate branch so it can't publish by accident.
+
+Committed locally as `52bdc83`, with the transcript. **Nothing is pushed, and nothing is published.**
+
+I committed to a new branch, `draft/riding-the-tiger`, so a routine push of `main` can't publish it by accident.
+
+**Transcript:** it's `_notes/riding-the-tiger/transcript.md`, with our messages and my replies and no tool output. I shortened home folder paths, and a scan for email addresses and passwords found nothing. It stops just before this reply.
+
+**Getting it onto GitHub without publishing** (when you want to):
+
+```bash
+git push -u origin draft/riding-the-tiger
+```
+
+Your deploy workflow only runs on pushes to `main` or `master`, so this backs up the draft without changing the website. The draft and notes would be visible to anyone browsing the repo.
+
+**Publishing later**
+
+1. If it's no longer 10 December, change the date in the post's header and filename. The image folder can keep its name.
+2. Commit that change on the draft branch.
+3. Run:
+
+   ```bash
+   git switch main
+   git merge draft/riding-the-tiger
+   git push origin main
+   ```
+
+You're on the draft branch now, so the local preview command still shows the new post.
+
+## Ramu
+
+document these too in transcript
