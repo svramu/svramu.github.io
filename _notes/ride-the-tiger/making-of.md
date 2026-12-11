@@ -1,6 +1,6 @@
 # Riding the Tiger: making of
 
-Post: `_posts/2026-12-10-riding-the-tiger.md`
+Post: `_posts/2026-12-10-ride-the-tiger.md`
 
 ## Decisions
 
@@ -53,4 +53,4 @@ Prompt:
 
 ## Discussion
 
-See `transcript.md` in this folder.
+See `transcript-qa.md` in this folder.

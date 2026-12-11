@@ -32,13 +32,23 @@ latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so tha
 - Post: `_posts/YYYY-MM-DD-slug.md`
 - Images: `assets/images/YYYY-MM-DD-slug/`
 - Notes, drafts and prompts: `_notes/<slug>/` (visible on GitHub, not on the website)
-- Preview command: see [AGENTS.md](AGENTS.md#preview-and-validation)
+- Preview: see [Local preview](#local-preview)
 
 To publish, when ready:
 
     git switch main
     git merge draft/<slug>
     git push origin main
+
+## Local preview
+
+Ruby is not installed on the host, so this uses Podman. Run it from the repo's root folder:
+
+```bash
+podman run --rm --init -it -p 127.0.0.1:4000:4000 -v "$PWD":/site -v tattvum-gems:/usr/local/bundle -w /site docker.io/library/ruby:3.3 bash -c 'bundle install && bundle exec jekyll serve -H 0.0.0.0'
+```
+
+Then open http://127.0.0.1:4000/. Press Ctrl-C to stop.
 
 ## Usage
 
